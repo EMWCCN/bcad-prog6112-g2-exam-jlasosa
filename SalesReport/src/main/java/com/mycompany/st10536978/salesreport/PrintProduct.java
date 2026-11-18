@@ -10,36 +10,27 @@ package com.mycompany.st10536978.salesreport;
  */
 public class PrintProduct extends Product {
     
-    public static void displayTotal(int[][]sales){
-        int total = 0;
-        
-    for (int row = 0; row < sales.length; row++) {
-     
-    for (int col = 0; col < sales[row].length; col++) {
-        total += sales[row][col];
-        
-        
-    }
-    
-}
-        System.out.println("TOTAL PRODUCT SALES" + total);
-    }
-    
-    
-    public static void displayMax(int[][]deliveries ){
-      
-         int max = deliveries[0][0];
+    private final Product product;
 
-        for (int i = 0; i < deliveries.length; i++) {
-        for (int j = 0; j < deliveries[i].length; j++) {
-
-            if (deliveries[i][j] > max) {
-                max = deliveries[i][j];
-            }
-        }
+    public PrintProduct(String[] productNames, int[][] sales) {
+        super(productNames, sales);
+    }
+    public void printTotalSales() {
+        System.out.println("TOTAL PRODUCT SALs: " + product.GetTotalProductsSold());
     }
 
-    System.out.println("Maximum Deliveries : " + max);
+    public void printAverageSales() {
+        System.out.println("AVERAGE PRODUCT SALES: " + Math.round(product.GetAverageProductSold()));
+    }
+
+    public void printMostPopularProduct() {
+        System.out.println("MOST POPULAR PRODUCT: " + product.GetMostPopularProduct());
+    }
+
+    public void printReport() {
+        printTotalSales();
+        printAverageSales();
+        printMostPopularProduct();
     }
     
     

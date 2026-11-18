@@ -4,7 +4,7 @@
  */
 package com.mycompany.st10536978.mattresssales;
 
-import javax.swing.JOptionPane;
+
 
 /**
  *
@@ -53,6 +53,11 @@ public class MattressGui extends javax.swing.JFrame {
         jLabel3.setText("Enter Price:");
 
         btnProcess.setText("PROCESS");
+        btnProcess.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnProcessActionPerformed(evt);
+            }
+        });
 
         jMenu1.setText("File");
 
@@ -77,6 +82,11 @@ public class MattressGui extends javax.swing.JFrame {
         mnuTools.add(mnuProcess);
 
         mnuClear.setText("Clear");
+        mnuClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mnuClearActionPerformed(evt);
+            }
+        });
         mnuTools.add(mnuClear);
 
         mnuBar.add(mnuTools);
@@ -131,26 +141,18 @@ public class MattressGui extends javax.swing.JFrame {
     private void mnuProcessActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuProcessActionPerformed
         // TODO add your handling code here:
         String customerName = txtName.getText().trim();
+        int price = txtPrice.getint.trim();
         String productName = cmbProduct.getSelectedItem() == null ? "" : cmbProduct.getSelectedItem().toString();
 
-        cmbProduct.setText("");
+        
         
         // Check which radio button is selected, and get the data at that index
         // Index 0 = Jaguar, Index 1 = Audi, Index 2 = Porsche (matching the file order)
-        if (rdoJaguar.isSelected()) {
-            displayDetails(0);
-        } else if (rdoAudi.isSelected()) {
-            displayDetails(1);
-        } else if (rdoPorsche.isSelected()) {
-            displayDetails(2);
-        } else {
-            txaDetails1.setText("Please select a vehicle first.");
-        }
-
-    }
+        
         ProductCalculations calculations = new ProductCalculations(price);
 
-        String details = "Customer Name: " + customerName + "\n"
+        String details = 
+                "Customer Name: " + customerName + "\n"
                 + "Product: " + productName + "\n"
                 + "VAT: R " + calculations.GetVat() + "\n"
                 + "COMMISSION: R " + calculations.GetCommission() + "\n"
@@ -164,6 +166,17 @@ public class MattressGui extends javax.swing.JFrame {
         // TODO add your handling code here:
         System.exit(0);
     }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void mnuClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuClearActionPerformed
+        // TODO add your handling code here:
+        txtName.setText("");
+        txtPrice.setText("");
+        cmbProduct.setSelectedIndex(0);
+    }//GEN-LAST:event_mnuClearActionPerformed
+
+    private void btnProcessActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProcessActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnProcessActionPerformed
 
     /**
      * @param args the command line arguments
@@ -199,9 +212,7 @@ public class MattressGui extends javax.swing.JFrame {
             }
         });
     }
-    private void showError(Component parent, String message) {
-        JOptionPane.showMessageDialog(parent, message, "Invalid input", JOptionPane.ERROR_MESSAGE);
-    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnProcess;
